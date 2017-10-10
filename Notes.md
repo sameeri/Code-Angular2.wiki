@@ -50,3 +50,60 @@ Saibaba Vinayakaya Namaha! Saraswati devi
 import { Component } from '@angular/core';
 
 ```
+
+
+### Components
+
+* View
+* Patch of a screen
+* Component's application logic => Class
+* Class interacts with the view => Through an API of properties and methods
+* Angular creates, updates an destroys components.
+* Component has a lifecycle.
+* Component's lifecycle hooks
+* Example lifecycle method `ngInit`
+
+
+> Exercise: Can you read the code below?
+
+```js
+export class HeroListComponent implements OnInit {
+  heroes: Hero[];
+  selectedHero: Hero;
+
+  constructor(private service: HeroService) { }
+
+  ngOnInit() {
+    this.heroes = this.service.getHeroes();
+  }
+
+  selectHero(hero: Hero) { this.selectedHero = hero; }
+}
+
+```
+##### Reading the code
+* We have a class
+* It is called HeroListComponent
+* Ideally it stays in its own file
+* The name of the class is HeroListComponent
+* The constructor of the Class takes in a service
+* The type of this service is HeroService
+* This helps it setup for `Dependency Injection` - Through `Constructors`
+* A set of private variables are declared
+* These are heroes : An array of Hero objects and selectedHero  : One Hero object
+* This class implements one of the lifecycle methods `OnInit` . - What is the type of OnInit?
+* There is a special method called `ngOnInit`
+* The service can be accessed via `this.service`
+* All privates are accessible via `this` , since we are inside a class.
+
+
+### Templates
+
+* Component View definition => `Template`
+* A template is a form of a html
+* A template is normal html + Angular's template syntax
+* You can include other components as if they are html for example : 
+
+```html
+<my-awesome-component></my-awesome-component>
+```
