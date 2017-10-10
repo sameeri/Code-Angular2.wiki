@@ -125,3 +125,22 @@ export class HeroListComponent implements OnInit {
 * We can describe what the `purpose` of the class is, by using a decorator
 * Each decorator takes in something, usually a `description object`
 * The description object is also called a `configuration object`
+
+
+##### Describing a Component's metadata
+
+* A Component is just a class.
+* But it is decorated with a special decorator function `@Component`
+* The @Component decorator tells Angular that the declares class is of type Component.
+* The description/configuration object takes in some attributes
+  * `selector` : This is a CSS selector. You can consider this as the Component's name to use in templates
+  * `templateUrl`: `module-relative address` of this Component's HTML template
+  * `providers`: An array of `Service dependencies`. This tells the dependency injection system that the component needs the services mentioned.
+* The description object is required.
+* It provides Angular the information needed to create and present the component and its view.
+
+### What's a view?
+
+* The combination of `template`, `metadata` and the `Component` is a view.
+* So that means the html you wrote, the component's description object and the class definition all comprise the view.
+
