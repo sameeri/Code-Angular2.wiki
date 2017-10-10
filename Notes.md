@@ -181,3 +181,19 @@ export class HeroListComponent implements OnInit {
   * interpolation .  We use `{{}}` to specify interpolation. For example, {{hero.name}}
   * property binding. We use `[]` to specify property binding. This is usually used to pass data to child components. For example, `<hero-detail [hero]="selectedHero"></hero-detail>` 
   * event binding. We use `()` to specify event binding. We want to bind a method to an event. Specify the event and the handler. :) For example, `<li (click)="selectHero(hero)"></li>`
+
+
+> Data Binding is an important concept. Because it specifies data flow. It informs the communication between a component and its template. And also communication between parent and child components.
+
+### Two way data binding
+
+* With two way data binding we can combine property and event binding using a single notation.
+* This is by using the `ngModel` directive.
+```html
+<input [(ngModel)]="hero.name">
+```
+* In two-way binding, a data property value flows to the input box from the component as with property binding. 
+* The user's changes also flow back to the component, resetting the property to the latest value, as with event binding.
+
+
+> Angular processes all data bindings once per JavaScript event cycle, from the root of the application component tree through all child components.
