@@ -107,3 +107,21 @@ export class HeroListComponent implements OnInit {
 ```html
 <my-awesome-component></my-awesome-component>
 ```
+
+* The above is an example of a custom tag.
+* With components, you name your custom tags.
+* Inside templates, you can use Angular's template syntax
+
+* *ngFor, *ng
+* {{}}
+* ()
+* {}
+* []
+
+### Metadata
+
+* Metadata tells Angular how to process a class
+* Everything in Angular is a `class` definition
+* We can describe what the `purpose` of the class is, by using a decorator
+* Each decorator takes in something, usually a `description object`
+* The description object is also called a `configuration object`
