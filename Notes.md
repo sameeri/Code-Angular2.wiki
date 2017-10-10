@@ -66,7 +66,7 @@ import { Component } from '@angular/core';
 
 > Exercise: Can you read the code below?
 
-```js
+```ts
 export class HeroListComponent implements OnInit {
   heroes: Hero[];
   selectedHero: Hero;
@@ -138,6 +138,28 @@ export class HeroListComponent implements OnInit {
   * `providers`: An array of `Service dependencies`. This tells the dependency injection system that the component needs the services mentioned.
 * The description object is required.
 * It provides Angular the information needed to create and present the component and its view.
+
+> Exercise: Can you read the following code?
+
+```ts
+@Component({
+  selector:    'hero-list',
+  templateUrl: './hero-list.component.html',
+  providers:  [ HeroService ]
+})
+export class HeroListComponent implements OnInit {
+/* . . . */
+}
+```
+
+##### Reading the code
+
+* Here we are defining a Component
+* We know this, because we are using a `@Component` decorator
+* The Component is taking the required description object
+* The html template can be found in the same directory, in a file called hero-list-component.html
+* You can refer to this component in your app's templates as `<hero-list>` tag
+* This component needs only one service and it is of type `HeroService`
 
 ### What's a view?
 
