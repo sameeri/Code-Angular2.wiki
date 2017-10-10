@@ -166,3 +166,18 @@ export class HeroListComponent implements OnInit {
 * The combination of `template`, `metadata` and the `Component` is a view.
 * So that means the html you wrote, the component's description object and the class definition all comprise the view.
 
+
+### Data Binding
+
+* We know, templates are html
+* We know Component are classes
+* The Components thus can have properties and methods.
+* These are available to the templates
+* Everything is connected by describing to Angular, using the @Component decorator
+* Inside the templates we can access properties and methods of the component using special syntax.
+* The data for the view is provided by the component.
+* The connection between template, and its special syntax for data and Component's properties and methods is what is called `data-binding`. 
+* There are 3 categories of data binding.
+  * interpolation .  We use `{{}}` to specify interpolation. For example, {{hero.name}}
+  * property binding. We use `[]` to specify property binding. This is usually used to pass data to child components. For example, `<hero-detail [hero]="selectedHero"></hero-detail>` 
+  * event binding. We use `()` to specify event binding. We want to bind a method to an event. Specify the event and the handler. :) For example, `<li (click)="selectHero(hero)"></li>`
