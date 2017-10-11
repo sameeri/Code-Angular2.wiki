@@ -228,3 +228,60 @@ export class HeroListComponent implements OnInit {
 * Alters the appearance or behavior of an existing element.
 * In the templates, they look like simple attributes
 * Example ngModel: ngModel modifies the behavior of an existing element, typically input, by setting its display value and responding to change events.
+
+### Services
+
+#### Semantics
+
+* `Service` is a broad term and it can mean a lot of things
+* The first question we might ask is it a function, a value or a feature?
+* The notion of service can mean all the above. It depends. 
+* Anything can be a service
+* But we would like to think of a service as a `Single responsible unit`
+* By a single responsible unit, we mean it serves a single purpose, which is well defined, and something specific.
+* If a service does too many things, break into many distinct services.
+* Examples of common services - `Logging`, `Data`, `Message bus`, `Tax Calculator`, `Application Configuration etc
+
+#### Constructs
+
+* Typically its a class, but it could technically be anything
+* There are no special constructs to declare a service
+* There is no service base class, no service registration etc
+* But services are fundamental to Angular
+* Components are big consumers of services.
+* Services can depend on other services
+
+
+### Components and Services
+
+* Component classes should be lean
+* A component's job is to enable the user experience and nothing more.
+* It mediates between the view(rendered by template) and the application logic.
+* A good component presents properties and methods for data binding.
+* It delegates everything not trivial to services.
+* They shouldn't do a lot of things
+
+* Lets say we want to fetch data from a server, or validate user input
+* Where should this code live?
+* This kind of code should live in services.
+* We can write tests against that responsibility.
+* All such tasks should be delegated to responsible units (services)
+
+
+### Dependency Injection
+
+* `Dependency Injection` is a way to supply a new instance of a class with the fully-formed
+dependencies it requires.
+* Most dependencies are services.
+* Components specify that they require services in their constructors.
+* Angular can thus tell what dependencies should be provided to a component by looking at its constructor.
+* During component creation, Angular asks an `injector` for the services the component requires.
+
+
+### Injector
+
+* `injector` is the unit that creates services, and keeps track of them in a container.
+* An injector maintains a container of service instances that it has previously created. 
+* If a requested service instance is not in the container, the injector makes one and adds it to the container before returning the service to Angular. 
+* When all requested services have been resolved and returned, Angular can call the component's constructor with those services as arguments. 
+* This is the gist of dependency injection.
