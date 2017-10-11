@@ -197,3 +197,34 @@ export class HeroListComponent implements OnInit {
 
 
 > Angular processes all data bindings once per JavaScript event cycle, from the root of the application component tree through all child components.
+
+### Directives
+
+* Angular templates are dynamic.
+* We can give instructions to Angular as to how to transform the DOM using directives.
+* Directives are classes with a `@Directive` decorator
+
+
+##### Directives and Components
+
+* There is a simple relationship between a Directive and a Component
+* The relationship is between the decorators
+* The @Component directive extends the @Directive decorator to include template-oriented features.
+* So, we can say that 
+> A Component is a Directive with template
+* A Component is decorated with a @Component, and not a @Directive decorator, making it a special building block in Angular 2.
+* The difference lies in responsibilities
+
+
+### Types of Directives
+
+
+##### Structural
+*  Directives that change layout: By adding, removing, replacing elements in DOM
+*  Examples : *ngFor, *ngIf
+
+##### Attribute
+
+* Alters the appearance or behavior of an existing element.
+* In the templates, they look like simple attributes
+* Example ngModel: ngModel modifies the behavior of an existing element, typically input, by setting its display value and responding to change events.
